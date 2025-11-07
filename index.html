@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puli Harshith | Portfolio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=SF+Pro+Display:400,700&display=swap">
+  <style>
+    :root {
+      --bg: #101015;
+      --glass: rgba(24,27,39, 0.7);
+      --accent: #4578f5;
+      --text: #eaeaec;
+      --text-subtle: #a3adc8;
+      --avatar-size: 140px;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #1d2233 0%, #101015 100%);
+      font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding: 96px 20px 64px 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .animoji {
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fccf62 60%, #fa85cf 100%);
+      box-shadow: 0 6px 40px 0 rgba(0,0,0,0.35), 0 2px 8px 0 #fff3;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px);}
+    }
+    .animoji svg {
+      width: 90px;
+      height: 90px;
+      margin: auto;
+    }
+    h1 {
+      font-size: 2.4rem;
+      margin: 4px 0 5px 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    p.lead {
+      font-size: 1.15rem;
+      color: var(--text-subtle);
+      margin: 0 0 14px 0;
+    }
+    nav {
+      display: flex;
+      gap: 28px;
+      margin: 24px 0 0 0;
+    }
+    nav a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 1.1rem;
+      position: relative;
+      transition: color 0.24s;
+    }
+    nav a:hover, nav a.active {
+      color: #fff;
+      text-shadow: 0 2px 16px var(--accent);
+    }
+    section {
+      max-width: 900px;
+      margin: 32px auto 0 auto;
+      background: var(--glass);
+      border-radius: 24px;
+      box-shadow: 0 6px 36px 0 rgba(0,0,0,0.22);
+      padding: 46px 32px 38px 32px;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(42px) scale(0.98);
+      transition: opacity 1.1s cubic-bezier(.39, .575, .565, 1), transform 1.1s cubic-bezier(.39, .575, .565, 1);
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    h2 {
+      font-size: 1.55rem;
+      color: #fff;
+      margin-bottom: 14px;
+      margin-top: 0;
+    }
+    ul {
+      padding-left: 16px;
+    }
+    .skills-list, .contacts-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      list-style: none;
+      padding:0;margin:0 0 4px 0;
+    }
+    .skills-list li, .contacts-list li {
+      background: rgba(120,129,255,0.11);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 1rem;
+      color: var(--accent);
+      box-shadow: 0 2px 6px #0002;
+      letter-spacing: 0.6px;
+    }
+    table.edu {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.edu th, table.edu td {
+      text-align: left;
+      padding: 7px;
+      border-bottom: 1px solid #fff2;
+      font-size: 1rem;
+    }
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .project-card {
+      background: rgba(68,67,98,0.31);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 2px;
+      box-shadow: 0 2px 6px #2224;
+      transition: box-shadow 0.30s;
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 24px #2b3379bb;
+    }
+    .project-card h3 {
+      margin: 0 0 5px 0;
+      font-size: 1.08rem;
+      color: #92aaff;
+    }
+    .project-card .tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.93rem;
+      color: #e2c3f9;
+    }
+    .contacts-list {
+      gap: 24px;
+      margin-top: 18px;
+    }
+    .contacts-list a {
+      color: #c6d0f9;
+      text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      section {
+        padding: 20px 8px;
+      }
+      header {
+        padding: 52px 6px 22px 6px;
+      }
+      .animoji { width: 110px; height: 110px; }
+      .animoji svg { width: 70px; height:70px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="animoji">
+      <svg viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="59" fill="#ffdf83" stroke="#febc4f" stroke-width="2"/>
+        <ellipse cx="45" cy="52" rx="7" ry="10" fill="#fff"/>
+        <ellipse cx="75" cy="52" rx="7" ry="10" fill="#fff"/>
+        <circle cx="45" cy="55" r="3" fill="#222"/>
+        <circle cx="75" cy="55" r="3" fill="#222"/>
+        <path d="M 48 80 Q 60 97 72 80" stroke="#e4913a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>Puli Harshith</h1>
+    <p class="lead">Highly motivated CSE (AI & ML) student, passionate about<br>
+      problem-solving, machine learning, and innovative tech.
+    </p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      Eager and driven Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning. Currently studying at Marri Laxman Reddy Institute of Technology, Hyderabad.
+    </p>
+    <ul>
+      <li>Strong foundation in Data Structures & Algorithms</li>
+      <li>Technical expertise in Python, Java, C, and web development basics</li>
+      <li>Enjoys exploring new technical features and participating in group sessions</li>
+    </ul>
+  </section>
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <ul class="skills-list">
+      <li>C</li>
+      <li>Java</li>
+      <li>Python</li>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>SQL</li>
+      <li>Data Structures</li>
+      <li>Algorithms</li>
+      <li>Microsoft Office Suite</li>
+      <li>Machine Learning</li>
+      <li>Deep Learning Basics</li>
+    </ul>
+    <div>Certifications:
+      <ul>
+        <li>Google AI-ML Virtual Internship (EduSkills / AICTE)</li>
+        <li>AWS Academy Program (EduSkills / AICTE)</li>
+      </ul>
+    </div>
+  </section>
+  <section id="education">
+    <h2>Education</h2>
+    <table class="edu">
+      <tr>
+        <th>Institute</th>
+        <th>Year</th>
+        <th>Program</th>
+        <th>GPA</th>
+      </tr>
+      <tr>
+        <td>Marri Laxman Reddy Institute of Technology</td>
+        <td>2022-2026</td>
+        <td>B.Tech CSE (AI & ML)</td>
+        <td>7.15/10</td>
+      </tr>
+      <tr>
+        <td>Sri Chaitanya College</td>
+        <td>2020-2022</td>
+        <td>Intermediate</td>
+        <td>7.41/10</td>
+      </tr>
+      <tr>
+        <td>Little Scholars School</td>
+        <td>2019-2020</td>
+        <td>High School</td>
+        <td>6.51/10</td>
+      </tr>
+    </table>
+  </section>
+  <section id="projects">
+    <h2>Notable Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Night Time Vehicle Detection Using Image Processing and Linear SVM</h3>
+        <div>Designed a system to detect vehicles at night using image processing techniques with OpenCV and classification using Linear SVM in Python.</div>
+        <div class="tags">Python, OpenCV, scikit-learn</div>
+      </div>
+      <div class="project-card">
+        <h3>Type 2 Diabetes Mellitus Detection with Deep Learning</h3>
+        <div>Developed an early stage Type 2 Diabetes detection model using Deep Learning with TensorFlow/Keras or PyTorch on open health datasets.</div>
+        <div class="tags">Python, Deep Learning, TensorFlow, Keras, PyTorch</div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <ul class="contacts-list">
+      <li><a href="mailto:puli.harshith01@gmail.com">Email</a></li>
+      <li><a href="tel:+916302006685">Phone</a></li>
+      <li><a href="https://github.com/lucky01122004">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+    </ul>
+  </section>
+  <script>
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+        document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+        this.classList.add('active');
+      })
+    });
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('section');
+      for(let section of reveals) {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight-36) {
+          section.classList.add('visible');
+        }
+      }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('DOMContentLoaded', revealOnScroll);
+  </script>
+</body>
+</html>
